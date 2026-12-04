@@ -7,11 +7,18 @@
     "text": "I am John Tejral, and I am a junior at the University of Nebraska-Lincoln studying Sports Media and Communications, Welcome to my blog, where I will be posting sports-related data and statistics, looking at how the numbers portray a story throughout the lens of an industry reliant on numbers."
   },
   {
-    "objectID": "posts/post-with-code/index.html",
-    "href": "posts/post-with-code/index.html",
-    "title": "Post With Code",
+    "objectID": "posts/should-iowa-make-the-college-football-playoff/index.html",
+    "href": "posts/should-iowa-make-the-college-football-playoff/index.html",
+    "title": "Should Iowa Make the College Football Playoff?",
     "section": "",
-    "text": "This is a post with executable code.\n\n1 + 1\n\n[1] 2"
+    "text": "The Iowa Hawkeyes finished their regular season on Friday, handily defeating their rival, the Nebraska Cornhuskers 31-7 in the annual Heroes game and boosting their regular season record to an impressive 10-2. Iowa fans watched the Oregon game, cheering on the Ducks in hopes that they would help solidify the Hawkeyes’ ticket to the Big Ten Championship. Unfortunately, Oregon fell to the Washington Huskies in double overtime after Ducks kicker Gage Hurych missed two crucial field goal attempts, slamming the door on Iowa’s conference championship hopes and dropping the Hawkeyes’ playoff chances, as they now were fighting for an at-large bid. Luckily, Iowa fans also watched 6th-ranked Alabama fall to unranked Auburn at Bryant-Denny Stadium. The new College Football Playoff rankings were released on Tuesday and had the Iowa Hawkeyes ranked 10th in the nation, slated to play Wake Forest in the first round of the College Football Playoffs. Iowa has never competed in the College Football Playoffs before, and many are speculating if Iowa earning the last at-large bid is the right move. USC had just beaten 9th-ranked UCLA by 35, and two of Alabama’s three losses came to top-ranked Georgia and 5th-ranked Tennessee. However, the Hawkeyes have earned their spot in the College Football Playoffs.\n\n\nCode\nlibrary(tidyverse)\nlibrary(cfbfastR)\nlibrary(patchwork)\nlibrary(ggalt)\nlibrary(ggrepel)\nlibrary(elomakeR)\nlibrary(gt)\nlibrary(ggbeeswarm)\n\ncfblogs &lt;- read_csv(\"cfblogs.csv\")\ncfblogs &lt;- cfblogs |&gt; mutate(season = 2026)\n\nbubbleteams &lt;- c(\"Texas Tech\", \"BYU\", \"Indiana\", \"Iowa\", \"USC\", \"Alabama\", \"UCLA\")\nbubble &lt;- cfblogs |&gt; filter(school %in% bubbleteams)\nbubble &lt;- bubble |&gt; mutate(point_diff = points-points_allowed)\ndb_bubble &lt;- bubble |&gt; \n  group_by(school) |&gt; \n  summarize(\n    total_points = sum(points),\n    total_points_allowed = sum(points_allowed)\n  ) |&gt; \n  mutate(\n    rank = case_when(\n      school == \"BYU\" ~ 1,\n      school == \"Iowa\" ~ 2,\n      school == \"Indiana\" ~ 3,\n      school == \"Texas Tech\" ~ 4,\n      school == \"Boise State\" ~ 5,\n      school == \"UTSA\" ~ 6,\n      school == \"Alabama\" ~ 7,\n      school == \"Liberty\" ~ 8,\n      school == \"UCLA\" ~ 9,\n      school == \"USC\" ~ 10\n    ),\n    diff = total_points-total_points_allowed\n  )\nggplot() +\n  geom_segment(data=db_bubble, aes(y=reorder(school, diff), yend=school, x=total_points_allowed, xend=total_points), linewidth=1.5, color=\"grey\") +\n  geom_point(data=db_bubble, aes(x=total_points, y=school), color=\"forestgreen\", size=3) +\n  geom_point(data=db_bubble, aes(x=total_points_allowed, y=school), color=\"red\", size=3) +\n  geom_vline(xintercept=331.3986, alpha=0.4) +\n  scale_x_continuous(breaks=c(100,120,140,160,180,200,220,240,260,280,300,320,340,360,380,400,420,440,460,480,500)) +\n  labs(\n    x=\"Total Points Scored vs. Total Points Allowed\", \n    y=\"\", \n    title=\"Iowa's Top Scoring Defense and Average \nOffense Bolster Their Playoff Resume\",\n    subtitle=\"The Hawkeyes have the best scoring defense among all FBS teams, boosting their chances of making the College Football Playoffs.\",\n    caption=\"Source: CollegeFootballData.com | By John Tejral\"\n    ) + \n  theme_minimal() +\ntheme(\n    plot.title = element_text(size = 26, face = \"bold\"),\n    axis.title = element_text(size = 8), \n    plot.subtitle = element_text(size=8), \n    panel.grid.minor = element_blank(),\n    plot.title.position = \"plot\"\n    )"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Latest Posts",
+    "section": "",
+    "text": "Should Iowa Make the College Football Playoff?\n\n\n\nfootball\n\niowa\n\ncollege football playoff\n\n\n\n\n\n\n\n\n\nDec 3, 2026\n\n\nJohn Tejral\n\n\n\n\n\n\n\n\n\n\n\n\nThe Failed Brian Ferentz Experiment\n\n\n\nfootball\n\noffense\n\niowa\n\n\n\n\n\n\n\n\n\nNov 13, 2026\n\n\nJohn Tejral\n\n\n\n\n\n\n\n\n\n\n\n\nWelcome To My Blog\n\n\n\nnews\n\n\n\n\n\n\n\n\n\nNov 3, 2026\n\n\nJohn Tejral\n\n\n\n\n\n\n\n\n\n\n\n\nPost With Code\n\n\n\nnews\n\ncode\n\nanalysis\n\n\n\n\n\n\n\n\n\nNov 2, 2026\n\n\nHarlow Malloc\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
@@ -21,11 +28,11 @@
     "text": "About this blog"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Latest Posts",
+    "objectID": "posts/post-with-code/index.html",
+    "href": "posts/post-with-code/index.html",
+    "title": "Post With Code",
     "section": "",
-    "text": "The Failed Brian Ferentz Experiment\n\n\n\nfootball\n\noffense\n\niowa\n\n\n\n\n\n\n\n\n\nNov 13, 2026\n\n\nJohn Tejral\n\n\n\n\n\n\n\n\n\n\n\n\nWelcome To My Blog\n\n\n\nnews\n\n\n\n\n\n\n\n\n\nNov 3, 2026\n\n\nJohn Tejral\n\n\n\n\n\n\n\n\n\n\n\n\nPost With Code\n\n\n\nnews\n\ncode\n\nanalysis\n\n\n\n\n\n\n\n\n\nNov 2, 2026\n\n\nHarlow Malloc\n\n\n\n\n\nNo matching items"
+    "text": "This is a post with executable code.\n\n1 + 1\n\n[1] 2"
   },
   {
     "objectID": "posts/the-failed-brian-ferentz-experiment/index.html",
